@@ -9,6 +9,7 @@ type SectionShellProps = {
   title: ReactNode;
   description?: string;
   quote?: string;
+  rightAction?: ReactNode;
   children: ReactNode;
 };
 
@@ -20,6 +21,7 @@ export function SectionShell({
   title,
   description,
   quote,
+  rightAction,
   children,
 }: SectionShellProps) {
   return (
@@ -27,7 +29,7 @@ export function SectionShell({
       <Container className="w-full flex-1 flex flex-col justify-between px-6 sm:px-12 lg:px-16">
         {/* Header Row with Label & Page Number */}
         <div className="pt-6 sm:pt-8">
-          <div className="flex items-start justify-between">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <span className="text-xs font-semibold tracking-widest text-[#666666] uppercase font-mono">
                 {label}
@@ -36,6 +38,7 @@ export function SectionShell({
                 {title}
               </h2>
             </div>
+            {rightAction ? <div className="shrink-0 pt-1">{rightAction}</div> : null}
           </div>
 
           {description ? (

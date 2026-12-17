@@ -91,7 +91,7 @@ export function GitHubSection() {
     <SectionShell
       id="github"
       index="07"
-      label="OPEN SOURCE"
+      label="GITHUB & CODE"
       title="GitHub"
       description="Building in public."
       quote="Code. Commit. Grow."

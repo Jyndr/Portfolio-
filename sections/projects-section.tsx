@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ExternalLink, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import { sortedProjects } from "@/lib/config";
 import { SectionShell } from "@/components/ui/section-shell";
@@ -11,12 +12,15 @@ export function ProjectsSection() {
   const [currentProject, setCurrentProject] = useState(0);
 
   const prevProject = () => {
-    setCurrentProject((prev) => Math.max(0, prev - 1));
+    setCurrentProject((prev) => (prev - 1 + sortedProjects.length) % sortedProjects.length);
   };
 
   const nextProject = () => {
-    setCurrentProject((prev) => Math.min(sortedProjects.length - 1, prev + 1));
+    setCurrentProject((prev) => (prev + 1) % sortedProjects.length);
   };
+
+  const nextIndex = (currentProject + 1) % sortedProjects.length;
+  const nextTitle = sortedProjects[nextIndex]?.shortTitle ?? "Next";
 
   return (
     <SectionShell
@@ -29,47 +33,46 @@ export function ProjectsSection() {
       quote="Build Ship Learn Repeat."
     >
       <div className="relative w-full">
-        {/* Navigation Bar Header: Carousel Controls & Counter */}
-        <div className="flex items-center justify-between mb-6 pb-2">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-[#FAFAF8] border border-[#E8E8E5] text-[#1A1A1A]">
-              Project {currentProject + 1} of {sortedProjects.length}
-            </span>
+        {/* Navigation Bar Header: Clickable Project Tabs + Prominent Prev/Next Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {sortedProjects.map((p, idx) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setCurrentProject(idx)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
+                  idx === currentProject
+                    ? "bg-[#1A1A1A] text-[#FFFFFF] font-semibold shadow-xs"
+                    : "bg-[#FFFFFF] border border-[#E6E6E6] text-[#666666] hover:text-[#1A1A1A] hover:border-[#1A1A1A]/40"
+                }`}
+              >
+                <span className="font-mono text-[11px] opacity-75">0{idx + 1}</span>
+                <span>{p.shortTitle}</span>
+              </button>
+            ))}
           </div>
 
-          {/* Left & Right Arrow Buttons */}
-          <div className="flex items-center gap-3">
+          {/* Prominent Prev & Next Project Buttons */}
+          <div className="flex items-center gap-2.5">
             <button
+              type="button"
               onClick={prevProject}
-              disabled={currentProject === 0}
               aria-label="Previous Project"
-              className="p-2 sm:p-2.5 rounded-full border border-[#E8E8E5] bg-[#FAFAF8] text-[#1A1A1A] hover:bg-[#F0F0ED] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E6E6E6] bg-[#FFFFFF] text-xs font-semibold text-[#1A1A1A] hover:bg-[#F5F5F2] transition-all shadow-xs cursor-pointer"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={16} />
+              <span>Prev</span>
             </button>
 
-            {/* Step Indicators */}
-            <div className="flex items-center gap-1.5 px-1">
-              {sortedProjects.map((p, idx) => (
-                <button
-                  key={p.id}
-                  onClick={() => setCurrentProject(idx)}
-                  aria-label={`Go to project ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${idx === currentProject
-                    ? "w-6 bg-[#1A1A1A]"
-                    : "w-2 bg-[#E8E8E5] hover:bg-[#999999]"
-                    }`}
-                />
-              ))}
-            </div>
-
             <button
+              type="button"
               onClick={nextProject}
-              disabled={currentProject === sortedProjects.length - 1}
               aria-label="Next Project"
-              className="p-2 sm:p-2.5 rounded-full border border-[#E8E8E5] bg-[#FAFAF8] text-[#1A1A1A] hover:bg-[#F0F0ED] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A1A1A] text-xs font-semibold text-[#FFFFFF] hover:bg-[#333333] transition-all shadow-sm cursor-pointer"
             >
-              <ChevronRight size={18} />
+              <span>Next: {nextTitle}</span>
+              <ChevronRight size={16} />
             </button>
           </div>
         </div>
@@ -82,7 +85,7 @@ export function ProjectsSection() {
               transform: `translateX(-${currentProject * 100}%)`,
             }}
           >
-            {sortedProjects.map((project, index) => (
+            {sortedProjects.map((project) => (
               <div
                 key={project.id}
                 id={`project-${project.id}`}
@@ -97,9 +100,6 @@ export function ProjectsSection() {
                       </span>
                       <span className="text-xs font-mono text-[#666666]">
                         {project.year}
-                      </span>
-                      <span className="text-xs font-mono text-[#999999] ml-auto">
-                        04.{index + 1}
                       </span>
                     </div>
 
@@ -158,7 +158,19 @@ export function ProjectsSection() {
                 {/* Right Aesthetic Visual Frame */}
                 <div className="lg:col-span-6 w-full">
                   <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-xs">
-                    <ProjectAestheticVisual projectId={project.id} />
+                    {project.image ? (
+                      <div className="relative w-full h-full bg-[#121212] border border-[#E8E8E5] rounded-xl overflow-hidden">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <ProjectAestheticVisual projectId={project.id} />
+                    )}
                   </div>
                 </div>
               </div>

@@ -9,22 +9,16 @@ export function AchievementsSection() {
       label: "Total Problems Solved",
       value: `${config.problemSolving.totalSolved}+`,
       href: config.socials.codolio.url,
-      sub: `${config.problemSolving.codingDays}+ Active Days`,
+      sub: `${config.problemSolving.codingDays}+ Active Days • ${config.problemSolving.contestsParticipated}+ Contests`,
     },
     {
-      label: "LeetCode Max Rating",
-      value: config.problemSolving.leetcode.maxRating,
+      label: "LeetCode",
+      value: config.problemSolving.leetcode.rank,
       href: config.socials.leetcode.url,
-      sub: "Top 15% Global Rank",
+      sub: "Weekly & Biweekly Contests",
     },
     {
-      label: "CodeChef Max Rating",
-      value: config.problemSolving.codechef.maxRating,
-      href: config.socials.codechef.url,
-      sub: `Best Rank: #${config.problemSolving.codechef.bestGlobalRank}`,
-    },
-    {
-      label: "Codeforces Rank",
+      label: "Codeforces",
       value: config.problemSolving.codeforces.rank,
       href: config.socials.codeforces.url,
       sub: `Rating: ${config.problemSolving.codeforces.maxRating}`,
@@ -44,7 +38,7 @@ export function AchievementsSection() {
         {/* Left Column: Hackathons & Certifications */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
-            Hackathons &amp; Honors
+            Competitions, Hackathons &amp; Honors
           </span>
           {config.achievements.map((item) => (
             <FadeIn key={`${item.title}-${item.year}`}>
@@ -55,13 +49,13 @@ export function AchievementsSection() {
                     <Trophy size={22} className="text-[#10B981]" />
                   </div>
                   <span className="text-[10px] font-mono font-bold tracking-wider text-[#10B981] uppercase bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                    Winner
+                    {item.badge}
                   </span>
                   <span className="text-xs font-serif font-bold text-[#1A1A1A] mt-1.5">
-                    HackCrux 2025
+                    {item.shortTitle}
                   </span>
                   <span className="text-[10px] font-mono text-[#888888] mt-0.5">
-                    LNMIIT Jaipur
+                    {item.organization}
                   </span>
                 </div>
                 <div className="flex flex-col justify-between flex-1">

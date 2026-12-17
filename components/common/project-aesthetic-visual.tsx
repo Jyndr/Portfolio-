@@ -27,9 +27,6 @@ export function ProjectAestheticVisual({ projectId }: ProjectAestheticVisualProp
   if (projectId === "cloud-video-storage") {
     return <CloudStorageVisual />;
   }
-  if (projectId === "quick-commerce") {
-    return <QuickCommerceVisual />;
-  }
   if (projectId === "hackcrux") {
     return <HackCruxVisual />;
   }
@@ -56,23 +53,23 @@ function WindowHeader({ title, badge }: { title: string; badge: string }) {
   );
 }
 
-// 1. GPT Backend Platform Visual
+// 1. ChatGPT Full-Stack AI Visual
 function GptBackendVisual() {
   return (
     <div className="relative w-full h-full rounded-xl bg-[#FAFAF8] border border-[#E8E8E5] p-4 sm:p-5 flex flex-col justify-between select-none shadow-[inset_0_1px_3px_rgba(0,0,0,0.02)]">
-      <WindowHeader title="gateway/chat-stream.ts" badge="200 OK • SSE" />
+      <WindowHeader title="gateway/chat-stream.ts" badge="200 OK • JWT" />
 
       <div className="my-auto py-3 flex flex-col gap-2.5">
         {/* Request Block */}
         <div className="rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] p-3 text-[11px] font-mono shadow-2xs">
           <div className="flex items-center justify-between text-[#888888] mb-1">
-            <span className="text-[10px] font-semibold text-[#666666]">POST /v1/chat/completions</span>
+            <span className="text-[10px] font-semibold text-[#666666]">POST /api/chat/completions</span>
             <span className="text-[10px] text-[#10B981] font-semibold flex items-center gap-1">
-              <ShieldCheck size={12} /> bearer verified
+              <ShieldCheck size={12} /> HTTP-only + Zod
             </span>
           </div>
           <p className="text-[#1A1A1A] leading-relaxed text-xs">
-            <span className="text-[#888888]">&gt; prompt:</span> &quot;Synthesizing fault-tolerant distributed API gateway...&quot;
+            <span className="text-[#888888]">&gt; prompt:</span> &quot;Summarizing context with rolling token quotas...&quot;
           </p>
         </div>
 
@@ -80,12 +77,12 @@ function GptBackendVisual() {
         <div className="rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] p-3 text-[11px] font-mono shadow-2xs">
           <div className="flex items-center justify-between text-[#888888] mb-1">
             <span className="text-[10px] font-semibold text-[#1A1A1A] flex items-center gap-1">
-              <Zap size={12} className="text-[#10B981]" /> gpt-4o-mini stream
+              <Zap size={12} className="text-[#10B981]" /> gemini-api stream
             </span>
-            <span className="text-[10px] text-[#888888]">142 tok/s</span>
+            <span className="text-[10px] text-[#888888]">Quota OK</span>
           </div>
           <p className="text-[#1A1A1A] leading-relaxed text-xs">
-            <span className="text-[#10B981] font-semibold">&gt; output:</span> Cluster online. Rate-limiting Redis mutex active.
+            <span className="text-[#10B981] font-semibold">&gt; output:</span> Context summarized. Redis blocklist &amp; rate-limit active.
             <span className="inline-block w-1.5 h-3.5 bg-[#1A1A1A] animate-pulse align-middle ml-1" />
           </p>
         </div>
@@ -93,9 +90,9 @@ function GptBackendVisual() {
 
       {/* Metrics Footer */}
       <div className="pt-3 border-t border-[#E8E8E5]/80 flex items-center justify-between text-[10px] font-mono text-[#666666]">
-        <span>Latency: <strong className="text-[#1A1A1A]">38ms TTFT</strong></span>
-        <span>Availability: <strong className="text-[#10B981]">99.98%</strong></span>
-        <span>Cache: <strong className="text-[#1A1A1A]">Redis HIT</strong></span>
+        <span>Auth: <strong className="text-[#1A1A1A]">JWT + bcrypt</strong></span>
+        <span>Validation: <strong className="text-[#10B981]">Zod</strong></span>
+        <span>Cache: <strong className="text-[#1A1A1A]">Redis Quota</strong></span>
       </div>
     </div>
   );
@@ -105,25 +102,25 @@ function GptBackendVisual() {
 function CloudStorageVisual() {
   return (
     <div className="relative w-full h-full rounded-xl bg-[#FAFAF8] border border-[#E8E8E5] p-4 sm:p-5 flex flex-col justify-between select-none shadow-[inset_0_1px_3px_rgba(0,0,0,0.02)]">
-      <WindowHeader title="cluster/distributed-storage.go" badge="Raft Quorum 3/3" />
+      <WindowHeader title="cluster/storage-engine.ts" badge="Quorum 3-Zone" />
 
       <div className="my-auto py-3 flex flex-col gap-2.5">
         {/* Storage Nodes Grid */}
         <div className="grid grid-cols-3 gap-2">
           <div className="rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] p-2.5 text-center shadow-2xs">
-            <span className="text-[9px] font-mono font-bold text-[#10B981] block">LEADER</span>
+            <span className="text-[9px] font-mono font-bold text-[#10B981] block">ZONE-01</span>
             <span className="text-xs font-mono font-bold text-[#1A1A1A] block mt-0.5">Node-01</span>
-            <span className="text-[9px] font-mono text-[#888888] block mt-0.5">S3 Shard A</span>
+            <span className="text-[9px] font-mono text-[#888888] block mt-0.5">Data Shard A</span>
           </div>
           <div className="rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] p-2.5 text-center shadow-2xs">
-            <span className="text-[9px] font-mono font-bold text-[#666666] block">FOLLOWER</span>
+            <span className="text-[9px] font-mono font-bold text-[#666666] block">ZONE-02</span>
             <span className="text-xs font-mono font-bold text-[#1A1A1A] block mt-0.5">Node-02</span>
-            <span className="text-[9px] font-mono text-[#888888] block mt-0.5">Replica 1</span>
+            <span className="text-[9px] font-mono text-[#888888] block mt-0.5">Data Shard B</span>
           </div>
           <div className="rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] p-2.5 text-center shadow-2xs">
-            <span className="text-[9px] font-mono font-bold text-[#666666] block">FOLLOWER</span>
+            <span className="text-[9px] font-mono font-bold text-[#666666] block">ZONE-03</span>
             <span className="text-xs font-mono font-bold text-[#1A1A1A] block mt-0.5">Node-03</span>
-            <span className="text-[9px] font-mono text-[#888888] block mt-0.5">Replica 2</span>
+            <span className="text-[9px] font-mono text-[#888888] block mt-0.5">RS Parity</span>
           </div>
         </div>
 
@@ -133,65 +130,15 @@ function CloudStorageVisual() {
             <div className="w-2 h-2 rounded-full bg-[#10B981]" />
             <span className="text-xs font-medium text-[#1A1A1A]">HLS Transcoder: 1080p | 720p | 480p</span>
           </div>
-          <span className="text-[10px] text-[#888888]">CRC32: 0x8F4E</span>
+          <span className="text-[10px] text-[#888888]">SHA-256: Verified</span>
         </div>
       </div>
 
       {/* Metrics Footer */}
       <div className="pt-3 border-t border-[#E8E8E5]/80 flex items-center justify-between text-[10px] font-mono text-[#666666]">
-        <span>Throughput: <strong className="text-[#1A1A1A]">1.2 GB/s</strong></span>
-        <span>Replication: <strong className="text-[#10B981]">3x Sync</strong></span>
-        <span>Durability: <strong className="text-[#1A1A1A]">99.999%</strong></span>
-      </div>
-    </div>
-  );
-}
-
-// 3. Quick Commerce Platform Visual
-function QuickCommerceVisual() {
-  return (
-    <div className="relative w-full h-full rounded-xl bg-[#FAFAF8] border border-[#E8E8E5] p-4 sm:p-5 flex flex-col justify-between select-none shadow-[inset_0_1px_3px_rgba(0,0,0,0.02)]">
-      <WindowHeader title="events/order-pipeline.ts" badge="Kafka P99: 11ms" />
-
-      <div className="my-auto py-3 flex flex-col gap-2">
-        {/* Pipeline Steps Flow */}
-        <div className="grid grid-cols-4 gap-1.5 text-center font-mono">
-          <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] shadow-2xs">
-            <span className="text-[9px] text-[#888888] block">Step 1</span>
-            <span className="text-[10px] font-bold text-[#1A1A1A] block truncate">Checkout</span>
-            <span className="text-[9px] text-[#10B981] block mt-0.5">#ord-8491</span>
-          </div>
-          <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] shadow-2xs">
-            <span className="text-[9px] text-[#888888] block">Step 2</span>
-            <span className="text-[10px] font-bold text-[#1A1A1A] block truncate">Kafka Event</span>
-            <span className="text-[9px] text-[#666666] block mt-0.5">orders.v1</span>
-          </div>
-          <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] shadow-2xs">
-            <span className="text-[9px] text-[#888888] block">Step 3</span>
-            <span className="text-[10px] font-bold text-[#1A1A1A] block truncate">Redis Mutex</span>
-            <span className="text-[9px] text-[#666666] block mt-0.5">SKU Locked</span>
-          </div>
-          <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] shadow-2xs">
-            <span className="text-[9px] text-[#888888] block">Step 4</span>
-            <span className="text-[10px] font-bold text-[#1A1A1A] block truncate">Dispatched</span>
-            <span className="text-[9px] text-[#10B981] block mt-0.5">ETA 9 min</span>
-          </div>
-        </div>
-
-        {/* Realtime Socket Status */}
-        <div className="rounded-lg bg-[#FFFFFF] border border-[#E8E8E5] p-2.5 text-[11px] font-mono shadow-2xs flex items-center justify-between">
-          <span className="text-xs text-[#1A1A1A] font-medium flex items-center gap-1.5">
-            <Activity size={14} className="text-[#10B981]" /> WebSockets Active
-          </span>
-          <span className="text-[10px] text-[#666666]">1,420 Live Sockets</span>
-        </div>
-      </div>
-
-      {/* Metrics Footer */}
-      <div className="pt-3 border-t border-[#E8E8E5]/80 flex items-center justify-between text-[10px] font-mono text-[#666666]">
-        <span>Queue Lag: <strong className="text-[#10B981]">0 msgs</strong></span>
-        <span>Catalog: <strong className="text-[#1A1A1A]">10k+ SKUs</strong></span>
-        <span>Delivery SLA: <strong className="text-[#1A1A1A]">&lt; 10 mins</strong></span>
+        <span>Uploads: <strong className="text-[#1A1A1A]">Multipart</strong></span>
+        <span>Recovery: <strong className="text-[#10B981]">Reed–Solomon</strong></span>
+        <span>Deploy: <strong className="text-[#1A1A1A]">Render</strong></span>
       </div>
     </div>
   );

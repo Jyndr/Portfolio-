@@ -2,6 +2,10 @@ import { config, socialLinks } from "@/lib/config";
 import { Container } from "@/components/ui/primitives";
 
 export function Footer() {
+  const footerSocials = socialLinks.filter(
+    (link) => link.key !== "leetcode" && link.key !== "codeforces"
+  );
+
   return (
     <footer className="border-t border-border bg-card/50 py-10 sm:py-12">
       <Container className="flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -9,9 +13,9 @@ export function Footer() {
           {config.footer.text} &copy; {new Date().getFullYear()}
         </p>
 
-        {config.footer.showSocials && socialLinks.length > 0 ? (
+        {config.footer.showSocials && footerSocials.length > 0 ? (
           <div className="flex flex-wrap items-center justify-center gap-6">
-            {socialLinks.map((link) => (
+            {footerSocials.map((link) => (
               <a
                 key={link.key}
                 href={link.url}

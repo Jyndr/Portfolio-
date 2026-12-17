@@ -6,6 +6,14 @@ import { config } from "@/lib/config";
 import { SectionShell } from "@/components/ui/section-shell";
 import { ContactForm } from "@/components/forms/contact-form";
 
+function XLogoIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 export function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -20,7 +28,7 @@ export function ContactSection() {
   const contactLinks = [
     {
       label: "Email",
-      value: config.contact.email,
+      value: "Send an email",
       icon: Mail,
       onClick: handleEmailClick,
       isEmail: true,
@@ -28,14 +36,21 @@ export function ContactSection() {
     },
     {
       label: "LinkedIn",
-      value: config.socials.linkedin.url.replace("https://", ""),
+      value: "Connect on LinkedIn",
       icon: Linkedin,
       href: config.socials.linkedin.url,
       isExternal: true,
     },
     {
+      label: "X",
+      value: "Follow on X",
+      icon: XLogoIcon,
+      href: config.socials.twitter,
+      isExternal: true,
+    },
+    {
       label: "GitHub",
-      value: config.socials.github.url.replace("https://", ""),
+      value: "View GitHub profile",
       icon: Github,
       href: config.socials.github.url,
       isExternal: true,

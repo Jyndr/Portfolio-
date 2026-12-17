@@ -1,14 +1,14 @@
-import { Code2, Cpu, Zap, Users, GraduationCap, Briefcase, Target, Sparkles } from "lucide-react";
+import { Code2, Cpu, Zap, GraduationCap, Briefcase, Target, Sparkles } from "lucide-react";
 import { config } from "@/lib/config";
 import { SectionShell } from "@/components/ui/section-shell";
 import { FadeIn } from "@/components/common/motion";
 
 export function AboutSection() {
   const highlights = [
-    { title: "Backend Developer", icon: Cpu },
-    { title: "Problem Solver", icon: Code2 },
-    { title: "Fast Learner", icon: Zap },
-    { title: "Open Source", icon: Users },
+    { title: "Full Stack Developer", icon: Code2 },
+    { title: "Backend Focused", icon: Cpu },
+    { title: "Problem Solver", icon: Zap },
+    { title: "AI Engineer", icon: Sparkles },
   ];
 
   return (

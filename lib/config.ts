@@ -8,7 +8,7 @@ export const enabledNavigation = config.navigation.filter((item) => item.href &&
 
 export const socialLinks = Object.entries(config.socials).flatMap(([key, value]) => {
   if (typeof value === "string") {
-    return value ? [{ key, label: key, url: value }] : [];
+    return value ? [{ key, label: key === "twitter" ? "X" : key, url: value }] : [];
   }
 
   return value.url && value.url !== "TODO"

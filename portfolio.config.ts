@@ -6,7 +6,7 @@ export const portfolioConfig = {
     metadata: {
         version: "1.0.0",
         owner: "Jayendra Patel",
-        lastUpdated: "2026-09-03",
+        lastUpdated: "2026-12-17",
     },
 
     // =========================================================
@@ -90,9 +90,9 @@ export const portfolioConfig = {
             },
 
             {
-                title: "5+",
+                title: "ICPC 2026",
 
-                subtitle: "Projects Built",
+                subtitle: "Asia West Regionalist",
             },
 
             {
@@ -144,12 +144,6 @@ export const portfolioConfig = {
             url: "https://codeforces.com/profile/Jat1nX",
         },
 
-        codechef: {
-            username: "TODO",
-
-            url: "https://www.codechef.com/users/jetstar",
-        },
-
         twitter: "https://x.com/jyndr_1",
 
         instagram: "",
@@ -177,15 +171,9 @@ export const portfolioConfig = {
         },
 
         {
-            title: "LeetCode",
+            title: "LeetCode & GitHub",
 
             href: "#leetcode",
-        },
-
-        {
-            title: "GitHub",
-
-            href: "#github",
         },
 
         {
@@ -195,7 +183,7 @@ export const portfolioConfig = {
         },
 
         {
-            title: "Tech Stack",
+            title: "Skills",
 
             href: "#tech",
         },
@@ -235,7 +223,7 @@ export const portfolioConfig = {
     // =========================================================
 
     leetcode: {
-        username: "jynd_",
+        username: "jyndr_",
 
         profile: "https://leetcode.com/u/jyndr_/",
 
@@ -257,12 +245,14 @@ export const portfolioConfig = {
     problemSolving: {
         totalSolved: 1750,
 
-        codingDays: 550,
+        codingDays: 650,
 
         contestsParticipated: 130,
 
         leetcode: {
             maxRating: 1714,
+
+            rank: "Knight",
 
             profile: "TODO",
         },
@@ -274,14 +264,6 @@ export const portfolioConfig = {
 
             profile: "TODO",
         },
-
-        codechef: {
-            maxRating: 1586,
-
-            bestGlobalRank: 398,
-
-            profile: "TODO",
-        },
     },
 
     // =========================================================
@@ -290,14 +272,37 @@ export const portfolioConfig = {
 
     achievements: [
         {
-            title: "Winner - HackCrux 2025",
+            title: "ICPC Asia West Regionalist",
+
+            shortTitle: "ICPC Asia West",
+
+            badge: "Regionalist",
+
+            organization: "Amritapuri Onsite",
+
+            year: "2026",
+
+            description:
+                "Qualified for and competed in the ICPC Asia West Regional Contest at the Amritapuri Onsite site.",
+
+            certificate: "",
+
+            image: "",
+        },
+
+        {
+            title: "Winner — HackCrux 2025",
+
+            shortTitle: "HackCrux 2025",
+
+            badge: "Winner",
 
             organization: "LNMIIT Jaipur",
 
             year: "2025",
 
             description:
-                "Led a four-member team and secured 1st place among 90+ participating teams by building an AI-powered disaster information aggregation platform.",
+                "Led a four-member team to first place among 90+ teams by building a real-time disaster information aggregation platform.",
 
             certificate:
                 "https://certificate.givemycertificate.com/c/ace727b1-862f-4180-a536-e784b00f1f13",
@@ -312,120 +317,38 @@ export const portfolioConfig = {
 
     featuredProjects: [
         {
-            id: "gpt-backend-platform",
+            id: "cloud-video-storage",
 
             featured: true,
 
             order: 1,
 
-            title: "GPT Backend Platform",
-
-            shortTitle: "GPT Backend",
-
-            category: "AI Backend",
-
-            status: "Completed",
-
-            year: "2026",
-
-            image: "/assets/projects/gpt-backend.png",
-
-            github: "https://github.com/Jyndr/ChatGPT",
-
-            live: "",
-
-            demoVideo: "",
-
-            summary:
-                "A backend-focused GPT application handling AI chat workflows, secure API communication, prompt orchestration, conversation management, and structured response delivery.",
-
-            problem:
-                "Most AI chat applications expose LLM APIs directly from the frontend. A production application requires a secure backend responsible for authentication, validation, request orchestration, prompt handling, and response management.",
-
-            solution:
-                "Built a dedicated backend layer that securely communicates with the LLM provider while exposing clean REST APIs for frontend applications.",
-
-            techStack: [
-                "Node.js",
-                "Express.js",
-                "JavaScript",
-                "REST APIs",
-                "OpenAI API",
-            ],
-
-            highlights: [
-                "Designed secure backend APIs for GPT-style conversations.",
-                "Implemented request validation and centralized API handling.",
-                "Structured prompt and response management.",
-                "Separated frontend from AI provider communication.",
-                "Designed reusable backend architecture.",
-            ],
-
-            architecture: [
-                "REST API Layer",
-                "Controller-Service Architecture",
-                "LLM Integration Layer",
-                "Authentication",
-                "Error Handling",
-            ],
-
-            learnings: [
-                "Prompt Engineering",
-                "API Security",
-                "Backend Architecture",
-                "REST API Design",
-            ],
-
-            gallery: [
-                "/assets/projects/gpt/1.png",
-                "/assets/projects/gpt/2.png",
-            ],
-
-            caseStudy: {
-                whatItSolves:
-                    "Provides a secure backend layer for GPT-powered applications.",
-
-                whatIBuilt:
-                    "Authentication, REST APIs, AI communication, request validation, response orchestration and conversation workflows.",
-
-                howIBuiltIt:
-                    "Built using Node.js, Express.js and OpenAI APIs with a clean layered backend architecture.",
-            },
-        },
-
-        {
-            id: "cloud-video-storage",
-
-            featured: true,
-
-            order: 2,
-
-            title: "Cloud Video Storage System",
+            title: "Cloud Video Storage Platform (S3-like)",
 
             shortTitle: "Cloud Storage",
 
             category: "Distributed Backend",
 
-            status: "In Progress",
+            status: "Completed",
 
             year: "2026",
 
             image: "/assets/projects/cloud-storage.png",
 
-            github: "",
+            github: "https://github.com/Jyndr/Cloud-video-storage-platform",
 
-            live: "",
+            live: "https://cloud-video-storage-platform.vercel.app/",
 
             demoVideo: "",
 
             summary:
-                "Production-style cloud object storage platform supporting secure uploads, metadata management, asynchronous processing and adaptive video streaming.",
+                "S3-inspired cloud video storage system with three simulated zones, quorum-based writes, Reed–Solomon erasure coding, resumable parallel multipart uploads with SHA-256 verification, asynchronous Kafka/Redis processing, and adaptive HLS streaming.",
 
             problem:
-                "Large media systems require scalable uploads, asynchronous processing, efficient metadata management and secure streaming without blocking users.",
+                "Large media storage systems require fault-tolerant data durability across failure zones, integrity-verified resumable uploads, scoped access control, and non-blocking transcoding pipelines.",
 
             solution:
-                "Designed a distributed architecture using Redis, Kafka and Docker to separate uploads, processing and streaming responsibilities.",
+                "Architected an S3-like storage engine with quorum writes, Reed–Solomon erasure coding, SHA-256 multipart upload verification, presigned URLs, and Kafka/Redis asynchronous HLS video processing containerized with Docker.",
 
             techStack: [
                 "Node.js",
@@ -434,34 +357,31 @@ export const portfolioConfig = {
                 "Redis",
                 "Apache Kafka",
                 "Docker",
-                "AWS EC2",
-                "Nginx",
                 "HLS",
             ],
 
             highlights: [
-                "Multipart uploads.",
-                "Secure authentication.",
-                "Presigned URL generation.",
-                "Metadata management.",
-                "Asynchronous processing pipeline.",
-                "Adaptive HLS streaming.",
+                "Three simulated availability zones with quorum-based writes and Reed–Solomon erasure coding.",
+                "Resumable parallel multipart uploads with SHA-256 integrity verification.",
+                "Presigned URLs and scoped API keys for secure media access.",
+                "Kafka and Redis asynchronous video processing with adaptive HLS streaming.",
+                "Docker containerization and backend deployment on Render.",
             ],
 
             architecture: [
-                "API Gateway",
-                "Authentication Service",
+                "API Gateway & Scoped Auth",
+                "Quorum Write Coordinator",
+                "Reed–Solomon Erasure Coder",
                 "Kafka Event Queue",
                 "Redis Cache",
-                "Storage Layer",
-                "Streaming Layer",
+                "Adaptive HLS Streaming",
             ],
 
             learnings: [
-                "Distributed Systems",
-                "Event Driven Architecture",
-                "Scalable Upload Pipelines",
-                "Media Streaming",
+                "Fault-Tolerant Storage",
+                "Erasure Coding & Quorums",
+                "Resumable Multipart Uploads",
+                "Adaptive HLS Streaming",
             ],
 
             gallery: [
@@ -471,114 +391,111 @@ export const portfolioConfig = {
 
             caseStudy: {
                 whatItSolves:
-                    "Stores and streams large media efficiently while separating metadata, processing and delivery.",
+                    "Provides fault-tolerant, integrity-verified object storage and adaptive HLS video streaming.",
 
                 whatIBuilt:
-                    "Authentication, uploads, metadata APIs, event processing and HLS delivery.",
+                    "Three-zone quorum storage, Reed–Solomon recovery, resumable SHA-256 multipart uploads, presigned URLs, scoped API keys, and async Kafka/Redis HLS processing.",
 
                 howIBuiltIt:
-                    "Node.js + MongoDB + Redis + Kafka + Docker + AWS EC2 + Nginx.",
+                    "Node.js, Express.js, MongoDB, Redis, Apache Kafka, Docker, and HLS deployed on Render.",
             },
         },
 
         {
-            id: "quick-commerce",
+            id: "gpt-backend-platform",
 
             featured: true,
 
-            order: 3,
+            order: 2,
 
-            title: "Quick Commerce Platform",
+            title: "ChatGPT — Full-Stack AI Chat Application",
 
-            shortTitle: "Quick Commerce",
+            shortTitle: "ChatGPT AI",
 
-            category: "Full Stack",
+            category: "Full Stack / AI",
 
-            status: "In Progress",
+            status: "Completed",
 
             year: "2026",
 
-            image: "/assets/projects/qcommerce.png",
+            image: "/assets/projects/chatgpt-app.png",
 
-            github: "",
+            github: "https://github.com/Jyndr/ChatGPT",
 
-            live: "",
+            live: "https://chat-gpt-opal-mu.vercel.app/",
 
             demoVideo: "",
 
             summary:
-                "Blinkit-inspired quick commerce platform supporting catalog management, inventory, ordering, delivery tracking, search and AI-powered recommendations.",
+                "Full-stack conversational AI application with Google Gemini integration, Zod request validation, MongoDB compound indexes, HTTP-only JWT authentication, Redis token blocklisting, IP/user rate limiting, token quotas, and rolling conversation summarization.",
 
             problem:
-                "Quick-commerce platforms require real-time inventory synchronization, reliable ordering workflows and scalable search.",
+                "Production AI chat applications need secure session management, abuse protection, schema-validated APIs, and bounded context windows to control latency and token costs.",
 
             solution:
-                "Designed an event-driven full-stack architecture powered by Redis, Kafka, WebSockets and Elasticsearch.",
+                "Built a full-stack React and Node.js chat platform integrating Gemini API with HTTP-only JWT cookies, bcrypt hashing, Redis blocklisting, rate limiting, token quotas, and rolling conversation summarization.",
 
             techStack: [
-                "React",
-                "TypeScript",
+                "React.js",
+                "JavaScript",
                 "Node.js",
                 "Express.js",
                 "MongoDB",
                 "Redis",
-                "Apache Kafka",
-                "WebSockets",
-                "Elasticsearch",
-                "Vector Embeddings",
+                "JWT",
+                "Zod",
+                "Gemini API",
             ],
 
             highlights: [
-                "Authentication.",
-                "Inventory Management.",
-                "Cart System.",
-                "Order Lifecycle.",
-                "Delivery Tracking.",
-                "Admin Dashboard.",
-                "AI Search.",
+                "Google Gemini integration with REST APIs, Zod validation, and MongoDB compound indexes.",
+                "JWT authentication with HTTP-only cookies and bcrypt password hashing.",
+                "Redis-backed token blocklisting with IP- and user-level rate limiting.",
+                "Redis-backed token quotas and rolling conversation summarization for context optimization.",
             ],
 
             architecture: [
-                "Frontend",
-                "Backend APIs",
-                "Redis Cache",
-                "Kafka Events",
-                "Search Engine",
-                "Recommendation Engine",
+                "React.js Client",
+                "Express REST API & Zod Validation",
+                "JWT & Redis Blocklist Auth",
+                "Rate Limiter & Token Quotas",
+                "Gemini API & Rolling Summarizer",
             ],
 
             learnings: [
-                "Distributed Design",
-                "Real-time Systems",
-                "Search Infrastructure",
+                "LLM Context Management",
+                "Token Quota Enforcement",
+                "JWT & Redis Security",
+                "Full-Stack API Design",
             ],
 
             gallery: [
-                "/assets/projects/qcommerce/1.png",
-                "/assets/projects/qcommerce/2.png",
+                "/assets/projects/gpt/1.png",
+                "/assets/projects/gpt/2.png",
             ],
 
             caseStudy: {
                 whatItSolves:
-                    "Simplifies ordering, inventory management and real-time delivery.",
+                    "Delivers secure, rate-limited, and context-optimized conversational AI workflows.",
 
                 whatIBuilt:
-                    "Complete commerce workflows from authentication to delivery.",
+                    "Full-stack AI chat UI, HTTP-only JWT auth, Redis blocklisting and rate limiting, token quotas, rolling summarization, and Gemini API orchestration.",
 
                 howIBuiltIt:
-                    "React + Node.js + Redis + Kafka + Elasticsearch.",
+                    "React.js, JavaScript, Node.js, Express.js, MongoDB, Redis, JWT, Zod, and Gemini API.",
             },
         },
+
         {
             id: "hackcrux",
 
             featured: true,
 
-            order: 4,
+            order: 3,
 
-            title: "HackCrux - Real-Time Disaster Information Aggregator",
+            title: "Real-Time Disaster Information Aggregator",
 
-            shortTitle: "HackCrux",
+            shortTitle: "Disaster Aggregator",
 
             category: "AI / NLP",
 
@@ -586,7 +503,7 @@ export const portfolioConfig = {
 
             year: "2025",
 
-            image: "/assets/projects/hackcrux.png",
+            image: "/assets/projects/resq-disaster.png",
 
             github: "https://github.com/Jyndr/HackCrux",
 
@@ -595,44 +512,42 @@ export const portfolioConfig = {
             demoVideo: "",
 
             summary:
-                "An AI-powered disaster information aggregation platform that collects data from multiple public sources, removes duplicate information, filters unreliable content, classifies events using NLP, and presents reliable emergency updates.",
+                "Automated data ingestion pipeline that aggregates disaster-related information from multiple public REST APIs, applies BERT-based text classification, NLP preprocessing, duplicate detection, and trust-based filtering using Python and Pandas.",
 
             problem:
-                "During disasters, information is scattered across multiple sources, duplicated, delayed, and often unreliable, making it difficult for users to access trusted real-time updates.",
+                "During disasters, information is scattered across multiple public APIs, duplicated, delayed, and often unreliable, making it difficult to extract trusted emergency updates.",
 
             solution:
-                "Designed an automated pipeline that collects public information, preprocesses text, classifies events using BERT, removes duplicates, filters unreliable information, and presents meaningful disaster insights.",
+                "Created an automated Python and Pandas pipeline that ingests public REST API feeds, runs NLP preprocessing and BERT classification, deduplicates reports, and applies trust-based filtering.",
 
             techStack: [
                 "Python",
                 "BERT",
-                "Pandas",
-                "REST APIs",
                 "NLP",
+                "REST APIs",
+                "Pandas",
             ],
 
             highlights: [
-                "Winner of HackCrux 2025.",
-                "Integrated multiple public APIs.",
-                "Implemented duplicate detection.",
-                "Used NLP preprocessing pipeline.",
-                "Performed BERT based classification.",
-                "Generated structured emergency insights.",
+                "Automated data ingestion pipeline across multiple public REST APIs.",
+                "BERT-based text classification and NLP preprocessing pipeline.",
+                "Duplicate detection and trust-based filtering for disaster reports.",
+                "Structured emergency reports and actionable insights with Python and Pandas.",
             ],
 
             architecture: [
-                "API Collection Layer",
-                "NLP Processing",
-                "Duplicate Removal",
-                "Classification Engine",
-                "Visualization Layer",
+                "Multi-API Ingestion Pipeline",
+                "NLP Preprocessing Layer",
+                "Duplicate & Trust Filtering",
+                "BERT Classification Engine",
+                "Pandas Insights Generator",
             ],
 
             learnings: [
                 "Natural Language Processing",
                 "BERT Classification",
-                "Information Retrieval",
-                "Machine Learning Pipelines",
+                "Data Deduplication",
+                "Automated Ingestion Pipelines",
             ],
 
             gallery: [
@@ -642,13 +557,13 @@ export const portfolioConfig = {
 
             caseStudy: {
                 whatItSolves:
-                    "Aggregates reliable disaster information from scattered public sources.",
+                    "Aggregates and verifies disaster intelligence from fragmented public REST APIs.",
 
                 whatIBuilt:
-                    "API collectors, preprocessing pipeline, BERT classification, duplicate filtering and dashboard visualization.",
+                    "Automated API ingestion, NLP preprocessing, BERT classification, duplicate detection, trust filtering, and structured emergency reporting.",
 
                 howIBuiltIt:
-                    "Built using Python, REST APIs, Pandas, NLP preprocessing and BERT.",
+                    "Python, BERT, NLP, REST APIs, and Pandas.",
             },
         },
     ],
@@ -667,8 +582,10 @@ export const portfolioConfig = {
 
         frontend: [
             "React.js",
-            "Next.js",
+            "HTML",
+            "CSS",
             "Tailwind CSS",
+            "Next.js",
             "Redux Toolkit",
         ],
 
@@ -676,49 +593,54 @@ export const portfolioConfig = {
             "Node.js",
             "Express.js",
             "REST APIs",
-            "JWT",
+            "JWT Authentication",
+            "Zod",
             "WebSockets",
         ],
 
         databases: [
             "MongoDB",
-            "PostgreSQL",
             "Redis",
-            "Elasticsearch",
+            "Apache Kafka",
+            "SQL",
+            "PostgreSQL",
         ],
 
         cloud: [
             "Docker",
             "AWS EC2",
-            "Linux",
             "Nginx",
+            "Jenkins",
+            "Linux",
         ],
 
         devops: [
+            "CI/CD",
             "Git",
             "GitHub",
-            "CI/CD",
         ],
 
         systems: [
-            "Apache Kafka",
-            "Event Driven Architecture",
-            "Caching",
-            "HLS Streaming",
-            "Microservices",
+            "Event-Driven Architecture",
+            "Quorum Writes",
+            "Reed–Solomon Erasure Coding",
+            "Adaptive HLS Streaming",
+            "Rate Limiting & Caching",
         ],
 
         ai: [
-            "OpenAI API",
             "Gemini API",
             "OpenRouter",
-            "Vector Embeddings",
-            "AI Agents",
+            "NLTK",
+            "BERT",
+            "Text Preprocessing",
+            "NumPy",
+            "Pandas",
+            "Matplotlib",
         ],
 
         fundamentals: [
-            "Data Structures",
-            "Algorithms",
+            "Data Structures and Algorithms",
             "OOP",
             "DBMS",
             "Operating Systems",
@@ -775,6 +697,8 @@ export const portfolioConfig = {
             "MongoDB",
             "Redis",
             "Kafka",
+            "Docker",
+            "Gemini API",
             "TypeScript",
             "Portfolio",
         ],
@@ -834,7 +758,7 @@ export const portfolioConfig = {
 
     footer: {
         text:
-            "Designed & Developed by Jayendra Patel",
+            "Created & Developed by Jayendra Patel",
 
         showSocials: true,
 

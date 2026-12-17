@@ -4,9 +4,9 @@ import { AboutSection } from "@/sections/about-section";
 import { AchievementsSection } from "@/sections/achievements-section";
 import { ProjectsSection } from "@/sections/projects-section";
 import { TechStackSection } from "@/sections/tech-stack-section";
-import { LeetCodeSection } from "@/sections/leetcode-section";
-import { GitHubSection } from "@/sections/github-section";
+import { CodingActivitySection } from "@/sections/coding-activity-section";
 import { ContactSection } from "@/sections/contact-section";
+import { Footer } from "@/sections/footer";
 
 export default function Home() {
   return (
@@ -22,16 +22,18 @@ export default function Home() {
         {/* 03 */}
         <AchievementsSection />
         {/* 04 */}
-        <LeetCodeSection />
+        <CodingActivitySection />
         {/* 05 */}
-        <GitHubSection />
-        {/* 06 */}
         <ProjectsSection />
-        {/* 07 */}
+        {/* 06 */}
         <TechStackSection />
-        {/* 08 */}
+        {/* 07 */}
         <ContactSection />
       </main>
+
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

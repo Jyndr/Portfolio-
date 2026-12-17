@@ -6,19 +6,31 @@ export function TechStackSection() {
   const stackCategories = [
     {
       title: "Languages",
-      skills: config.skills.languages || ["C++", "JavaScript", "TypeScript", "Python"],
+      skills: config.skills.languages,
     },
     {
       title: "Frontend",
-      skills: config.skills.frontend || ["React", "Next.js", "Tailwind CSS", "HTML / CSS"],
+      skills: config.skills.frontend,
     },
     {
       title: "Backend",
-      skills: config.skills.backend || ["Node.js", "Express.js", "REST APIs", "Redis"],
+      skills: config.skills.backend,
     },
     {
-      title: "Database & Tools",
-      skills: [...(config.skills.databases || []), ...(config.skills.devops || [])].slice(0, 6),
+      title: "Databases & Messaging",
+      skills: config.skills.databases,
+    },
+    {
+      title: "Cloud & DevOps",
+      skills: [...config.skills.cloud, ...config.skills.devops],
+    },
+    {
+      title: "AI & NLP",
+      skills: config.skills.ai,
+    },
+    {
+      title: "Core CS",
+      skills: config.skills.fundamentals,
     },
   ];
 
@@ -27,7 +39,7 @@ export function TechStackSection() {
       id="tech"
       index="05"
       label="TOOLS & USAGE"
-      title="Tech Stack"
+      title="Skills"
       description="Technologies that power my work."
       quote="Good tools make great builders."
     >

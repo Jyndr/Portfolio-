@@ -68,6 +68,23 @@ export function InteractiveHeatmap({ days, data, variant = "github" }: HeatmapPr
   const levelColors = variant === "leetcode" ? leetcodeColors : githubColors;
   const labelTerm = variant === "leetcode" ? "submission" : "contribution";
 
+  const gridCells = useMemo(
+    () =>
+      items.map((day, idx) => {
+        const safeLevel = Math.min(Math.max(0, day.level ?? 0), 4);
+        return (
+          <div
+            key={`${day.date}-${idx}`}
+            onMouseEnter={() => setHoveredDay(day)}
+            onMouseLeave={() => setHoveredDay(null)}
+            title={`${day.count} ${labelTerm}${day.count === 1 ? "" : "s"} on ${day.date}`}
+            className={`h-[13px] w-[13px] rounded-[4px] ${levelColors[safeLevel]} transition-transform duration-150 hover:scale-125 hover:z-10 cursor-pointer`}
+          />
+        );
+      }),
+    [items, levelColors, labelTerm]
+  );
+
   return (
     <div className="flex flex-col gap-3 relative">
       {/* Tooltip Header */}
@@ -88,18 +105,7 @@ export function InteractiveHeatmap({ days, data, variant = "github" }: HeatmapPr
           className="grid grid-flow-col grid-rows-7 gap-[5px] w-max min-w-full"
           aria-label="Activity Heatmap"
         >
-          {items.map((day, idx) => {
-            const safeLevel = Math.min(Math.max(0, day.level ?? 0), 4);
-            return (
-              <div
-                key={`${day.date}-${idx}`}
-                onMouseEnter={() => setHoveredDay(day)}
-                onMouseLeave={() => setHoveredDay(null)}
-                title={`${day.count} ${labelTerm}${day.count === 1 ? "" : "s"} on ${day.date}`}
-                className={`h-[13px] w-[13px] rounded-[4px] ${levelColors[safeLevel]} transition-all duration-200 hover:scale-125 hover:z-10 cursor-pointer shadow-sm`}
-              />
-            );
-          })}
+          {gridCells}
         </div>
       </div>
 

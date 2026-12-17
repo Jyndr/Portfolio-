@@ -332,9 +332,41 @@ async function fetchFallbackGitHubData(username: string, headers: Record<string,
       language: repo.language ?? "TypeScript",
     }));
 
+    let totalContributions: number | null = null;
+    let contributionCalendar: GitHubContributionDay[] = [];
+
+    try {
+      const contribRes = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+        {
+          headers: { "User-Agent": headers["User-Agent"], Accept: "application/json" },
+          next: { revalidate: 3600 },
+        }
+      );
+      if (contribRes.ok) {
+        const contribJson = (await contribRes.json()) as {
+          total?: { lastYear?: number };
+          contributions?: Array<{ date: string; count: number; level: number }>;
+        };
+        if (Array.isArray(contribJson.contributions)) {
+          contributionCalendar = contribJson.contributions.map((d) => ({
+            date: d.date,
+            count: d.count ?? 0,
+            level: Math.min(Math.max(0, d.level ?? 0), 4),
+          }));
+          totalContributions =
+            typeof contribJson.total?.lastYear === "number"
+              ? contribJson.total.lastYear
+              : contributionCalendar.reduce((sum, d) => sum + d.count, 0);
+        }
+      }
+    } catch (contribErr) {
+      console.error("GitHub public contributions fallback error:", contribErr);
+    }
+
     return NextResponse.json<GitHubResponseData>({
       isAvailable: true,
-      totalContributions: null,
+      totalContributions,
       followers: userData.followers ?? null,
       following: userData.following ?? null,
       repositories: userData.public_repos ?? reposData.length,
@@ -342,8 +374,8 @@ async function fetchFallbackGitHubData(username: string, headers: Record<string,
       languages: [],
       pinnedRepositories,
       pinnedRepos: pinnedRepositories,
-      contributionCalendar: [],
-      heatmap: [],
+      contributionCalendar,
+      heatmap: contributionCalendar,
     });
   } catch (parseErr: unknown) {
     const err = parseErr as Error;
