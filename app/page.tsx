@@ -1,6 +1,5 @@
 import { RubiksMotionSystem } from "@/components/common/rubiks-motion-system";
-import { HeroSection } from "@/sections/hero-section";
-import { AboutSection } from "@/sections/about-section";
+import { HeroAboutStage } from "@/sections/hero-about-stage";
 import { AchievementsSection } from "@/sections/achievements-section";
 import { ProjectsSection } from "@/sections/projects-section";
 import { TechStackSection } from "@/sections/tech-stack-section";
@@ -15,10 +14,8 @@ export default function Home() {
       <RubiksMotionSystem />
 
       <main className="relative z-10">
-        {/* 01 */}
-        <HeroSection />
-        {/* 02 */}
-        <AboutSection />
+        {/* 01 -> 02 Synchronized Hero to About Me Transformation */}
+        <HeroAboutStage />
         {/* 03 */}
         <AchievementsSection />
         {/* 04 */}

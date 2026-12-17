@@ -56,3 +56,43 @@ textarea:focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 3px;
 }
+/* The grid supplies a stable intrinsic stage height without absolute-position
+   measurements. Only the stage is pinned; the section heading scrolls away. */
+.projects-section { overflow-x: clip; }
+.project-stack { display: grid; gap: 1.5rem; }
+.project-stack[data-stacking="true"] { isolation: isolate; gap: 0; }
+.project-stack[data-stacking="true"] > .project-stack-card {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  max-height: calc(100svh - 140px);
+  overflow-y: auto;
+  will-change: transform;
+}
+
+/* Synchronized Hero -> About stage overlay rules matching GSAP ScrollTrigger pin breakpoint */
+.hero-about-viewport {
+  position: relative;
+  width: 100%;
+}
+.hero-about-layer {
+  position: relative;
+}
+@media (min-width: 768px) and (min-height: 440px) {
+  .hero-about-viewport {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .hero-about-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+  .hero-about-layer--about {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Let intrinsic text widths shrink within responsive grids without changing type. */
+.project-stack-card > *, #about-stage-layer .grid > * { min-width: 0; }
+.project-stack-card h3, #about-stage-layer h4 { overflow-wrap: anywhere; }

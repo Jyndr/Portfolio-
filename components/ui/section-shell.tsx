@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
+import { ReactNode, Ref } from "react";
 import { Container } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 
 type SectionShellProps = {
   id: string;
@@ -10,6 +11,8 @@ type SectionShellProps = {
   description?: string;
   quote?: string;
   rightAction?: ReactNode;
+  sectionRef?: Ref<HTMLElement>;
+  className?: string;
   children: ReactNode;
 };
 
@@ -22,10 +25,19 @@ export function SectionShell({
   description,
   quote,
   rightAction,
+  sectionRef,
+  className,
   children,
 }: SectionShellProps) {
   return (
-    <section id={id} className="page-section min-h-screen py-20 lg:py-24 flex flex-col justify-between relative scroll-mt-0">
+    <section
+      ref={sectionRef}
+      id={id}
+      className={cn(
+        "page-section min-h-screen py-20 lg:py-24 flex flex-col justify-between relative scroll-mt-0",
+        className
+      )}
+    >
       <Container className="w-full flex-1 flex flex-col justify-between px-6 sm:px-12 lg:px-16">
         {/* Header Row with Label & Page Number */}
         <div className="pt-6 sm:pt-8">

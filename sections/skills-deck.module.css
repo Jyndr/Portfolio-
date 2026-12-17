@@ -1,0 +1,28 @@
+.stage { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 22px; padding: 10px; isolation: isolate; }
+.card { grid-column: span 2; position: relative; min-width: 0; }
+.card:nth-child(4) { grid-column: 2 / span 2; }
+.card:nth-child(5) { grid-column: 4 / span 2; }
+.face { height: 100%; min-height: 255px; padding: 26px; position: relative; background: #FAFAF8; border: 1px solid #E8E8E5; border-radius: 18px; box-shadow: 0 12px 28px rgb(0 0 0 / 6%); transition: transform 250ms ease, rotate 250ms ease, box-shadow 250ms ease; }
+.title { font-family: var(--font-serif); font-size: clamp(24px, 2.5vw, 32px); line-height: 1.2; margin: 0 0 14px; color: #1A1A1A; }
+.skills { display: flex; flex-wrap: wrap; gap: 7px 13px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.7; color: #1A1A1A; }
+.skills li { border-bottom: 1px solid #E8E8E5; }
+@media (hover: hover) {
+  .stage[data-spread="true"] .card:hover { z-index: 10 !important; }
+  .stage[data-spread="true"] .card:hover .face { transform: translateY(-5px) scale(1.025); box-shadow: 0 18px 36px rgb(0 0 0 / 10%); }
+  .stage[data-spread="true"] .card:nth-child(1):hover .face { rotate: 1.4deg; }
+  .stage[data-spread="true"] .card:nth-child(2):hover .face { rotate: -.8deg; }
+  .stage[data-spread="true"] .card:nth-child(3):hover .face { rotate: -1.5deg; }
+  .stage[data-spread="true"] .card:nth-child(4):hover .face { rotate: 1deg; }
+  .stage[data-spread="true"] .card:nth-child(5):hover .face { rotate: -1.2deg; }
+}
+@media (max-width: 959px) { .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; gap: 18px; } .card, .card:nth-child(4), .card:nth-child(5) { grid-column: auto; } }
+@media (max-width: 540px) { .stage { grid-template-columns: 1fr; } .face { min-height: 0; padding: 24px; } .skills { font-size: 14px; } }
+
+@media (min-width: 960px) and (max-height: 699px) {
+  .stage { gap: 16px 20px; padding: 8px; }
+  .face { min-height: 210px; padding: 20px; }
+  .title { font-size: 24px; margin: 0 0 10px; }
+  .skills { font-size: 12.5px; line-height: 1.5; gap: 5px 11px; }
+}
+
+.title, .skills li { overflow-wrap: anywhere; }

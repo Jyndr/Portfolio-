@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   description: config.seo.description,
   keywords: config.seo.keywords,
   authors: [{ name: config.seo.author }],
+  icons: {
+    icon: [
+      { url: "/favicon.png?v=2", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180" }],
+  },
   openGraph: {
     title: config.seo.title,
     description: config.seo.description,

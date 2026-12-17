@@ -139,9 +139,9 @@ export const portfolioConfig = {
         },
 
         codeforces: {
-            username: "TODO",
+            username: "jatin_23",
 
-            url: "https://codeforces.com/profile/Jat1nX",
+            url: "https://codeforces.com/profile/jatin_23",
         },
 
         twitter: "https://x.com/jyndr_1",
@@ -245,7 +245,7 @@ export const portfolioConfig = {
     problemSolving: {
         totalSolved: 1750,
 
-        codingDays: 650,
+        codingDays: 630,
 
         contestsParticipated: 130,
 
@@ -305,7 +305,7 @@ export const portfolioConfig = {
                 "Led a four-member team to first place among 90+ teams by building a real-time disaster information aggregation platform.",
 
             certificate:
-                "https://certificate.givemycertificate.com/c/ace727b1-862f-4180-a536-e784b00f1f13",
+                "https://verification.givemycertificate.com/v/ace727b1-862f-4180-a536-e784b00f1f13",
 
             image:
                 "/assets/certificates/hackcrux.png",
@@ -566,6 +566,84 @@ export const portfolioConfig = {
                     "Python, BERT, NLP, REST APIs, and Pandas.",
             },
         },
+        {
+            id: "portfolio",
+
+            featured: true,
+
+            order: 4,
+
+            title: "Interactive Developer Portfolio",
+
+            shortTitle: "Portfolio",
+
+            category: "CREATIVE ENGINEERING",
+
+            status: "Completed",
+
+            year: "2026",
+
+            image: "/assets/projects/portfolio-showcase.png",
+
+            github: "https://github.com/Jyndr/Portfolio-",
+
+            live: "https://jayendra-patel.vercel.app/",
+
+            demoVideo: "",
+
+            summary:
+                "Editorial, scroll-driven developer portfolio featuring a 3D interactive Rubik's cube Hero-to-About transformation, a Heart Journey achievements reveal, stacked project cards, and a GSAP deck-to-spread skills showcase.",
+
+            problem:
+                "Standard static developer portfolios fail to convey engineering craft, interactive motion systems, and storytelling in a cohesive, high-performance web experience.",
+
+            solution:
+                "Engineered a 60-240fps delta-time 3D Rubik's cube motion system, GSAP ScrollTrigger timelines, and SVG path camera choreography on an editorial off-white canvas.",
+
+            techStack: [
+                "TypeScript",
+                "React",
+                "GSAP",
+                "Tailwind CSS",
+                "SVG",
+            ],
+
+            highlights: [
+                "60-240fps delta-time 3D Rubik's cube with draggable interaction and cube-to-card FLIP transitions.",
+                "Scroll-driven SVG Heart Journey achievements reveal with dynamic virtual camera framing.",
+                "Asymmetric ScrollTrigger project card stacking and deck-to-spread skills showcase.",
+                "Live GitHub & LeetCode activity integration with clean editorial typography.",
+            ],
+
+            architecture: [
+                "Delta-Time Quaternion Motion System",
+                "GSAP ScrollTrigger Choreography",
+                "Virtual SVG Camera Controller",
+                "Modular Section Architecture",
+            ],
+
+            learnings: [
+                "3D Quaternion Interpolation",
+                "Scroll-Driven Storytelling",
+                "Zero-GC Animation Loops",
+                "Responsive Motion Choreography",
+            ],
+
+            gallery: [
+                "/assets/projects/portfolio-showcase.png",
+            ],
+
+            caseStudy: {
+                whatItSolves:
+                    "Presents engineering work, competitive programming milestones, and technical skills through cohesive scroll-driven motion.",
+
+                whatIBuilt:
+                    "Interactive 3D Rubik's cube choreography, Heart Journey achievements timeline, stacked project showcase, and live coding stats.",
+
+                howIBuiltIt:
+                    "TypeScript, React, GSAP ScrollTrigger, Tailwind CSS, and SVG.",
+            },
+        },
     ],
 
     // =========================================================
@@ -582,11 +660,11 @@ export const portfolioConfig = {
 
         frontend: [
             "React.js",
+            "TypeScript",
+            "JavaScript",
             "HTML",
             "CSS",
             "Tailwind CSS",
-            "Next.js",
-            "Redux Toolkit",
         ],
 
         backend: [
@@ -594,7 +672,6 @@ export const portfolioConfig = {
             "Express.js",
             "REST APIs",
             "JWT Authentication",
-            "Zod",
             "WebSockets",
         ],
 

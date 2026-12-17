@@ -130,6 +130,13 @@ export function initOneko() {
   };
 
   const onMouseMove = (event: MouseEvent) => {
+    const stack = document.elementsFromPoint(event.clientX, event.clientY);
+    const overInteractive = stack.some(
+      (el) =>
+        el !== nekoEl &&
+        Boolean((el as HTMLElement).closest?.('button, a, [role="button"], [role="tab"], input, textarea'))
+    );
+    nekoEl.style.pointerEvents = overInteractive ? "none" : "auto";
     handlePointerMove(event.clientX, event.clientY);
   };
 

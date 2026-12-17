@@ -17,7 +17,13 @@ export function useActiveSection(itemHrefs: string[]) {
       const winH = window.innerHeight;
       const docH = document.documentElement.scrollHeight;
 
-      // 1. Scrolled to the bottom of the page -> activate the final section (e.g. #contact)
+      // 1. At very top (Hero) -> none of the nav links should be highlighted
+      if (scrollY < 60) {
+        setActive("");
+        return;
+      }
+
+      // 2. Scrolled to the bottom of the page -> activate the final section (e.g. #contact)
       if (scrollY + winH >= docH - 50) {
         const lastId = cleanIds[cleanIds.length - 1];
         if (lastId) {
